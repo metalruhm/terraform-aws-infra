@@ -25,7 +25,8 @@ resource "aws_instance" "test_server" {
     instance_type = "t2.micro"
 
     tags = {
-        Name = "TestInstance"
+        Name = "TestInstance",
+        ManagedBy = "HCP Terraform"
     }
 }
 */
@@ -105,9 +106,9 @@ resource "aws_security_group" "web" {
     cidr_blocks = ["0.0.0.0/0"]
   }
   egress {
-    from_port = 0
-    to_port = 0
-    protocol = "-1"
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }
   tags = {
